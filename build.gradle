@@ -61,7 +61,7 @@ tasks.withType(JavaCompile).configureEach {
 
 ext {
   deps = [
-    gocdPluginApi: 'cd.go.plugin:go-plugin-api:26.1.0',
+    gocdPluginApi: 'cd.go.plugin:go-plugin-api:26.2.0',
     lombok       : 'org.projectlombok:lombok:1.18.48',
   ]
 
@@ -77,9 +77,9 @@ dependencies {
   implementation('com.google.code.gson:gson:2.15.0') {
     exclude(module: 'error_prone_annotations') // Not needed at runtime
   }
-  implementation 'org.apache.commons:commons-lang3:3.21.0'
+  implementation 'org.apache.commons:commons-lang3:3.22.0'
 
-  implementation platform('software.amazon.awssdk:bom:2.57.7')
+  implementation platform('software.amazon.awssdk:bom:2.59.11')
   implementation("software.amazon.awssdk:ecs") {
     exclude module: 'netty-nio-client' // Not using async interactions right now.
   }
@@ -104,9 +104,9 @@ dependencies {
   testRuntimeOnly 'org.slf4j:slf4j-simple'
   testImplementation 'uk.org.webcompere:system-stubs-jupiter:2.1.8'
   testImplementation 'org.assertj:assertj-core:3.27.7'
-  testImplementation 'org.mockito:mockito-core:5.24.0'
+  testImplementation 'org.mockito:mockito-core:5.25.0'
   testImplementation 'org.skyscreamer:jsonassert:1.5.3'
-  testImplementation 'org.jsoup:jsoup:1.23.2'
+  testImplementation 'org.jsoup:jsoup:1.24.1'
 }
 
 tasks.withType(JavaCompile).configureEach {
