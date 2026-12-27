@@ -78,14 +78,17 @@ public class ECSContainer {
             this.image = containerDefinition.image();
             this.dockerLabels = containerDefinition.dockerLabels();
             this.environments = new LinkedHashMap<>();
-            containerDefinition.environment().forEach(pair -> environments.put(pair.name(), pair.value()));
+            containerDefinition.environment().forEach(pair -> environments.put(pair.name(), Util.maskIfSensitive(pair.name(), pair.value())));
             this.jobIdentifier = JobIdentifier.fromJson(dockerLabels.get(LABEL_JOB_IDENTIFIER));
             this.privileged = containerDefinition.privileged();
             this.hostname = containerDefinition.hostname();
             this.dockerCommand = String.join("\n", containerDefinition.command());
             final LogConfiguration logConfiguration = containerDefinition.logConfiguration();
             this.logDriver = logConfiguration == null ? null : logConfiguration.logDriverAsString();
-            this.logOptions = logConfiguration == null ? null : logConfiguration.options();
+            if (logConfiguration != null) {
+                this.logOptions = new LinkedHashMap<>(logConfiguration.options());
+                this.logOptions.replaceAll(Util::maskIfSensitive);
+            }
             this.volumeMounts = initVolumeMounts(taskDefinition);
         }
 

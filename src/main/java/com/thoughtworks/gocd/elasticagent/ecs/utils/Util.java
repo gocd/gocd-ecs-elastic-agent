@@ -26,10 +26,12 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.*;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 
 import static java.util.Objects.requireNonNull;
 
 public class Util {
+    private static final Pattern SENSITIVE_NAME = Pattern.compile("TOKEN|KEY|SECRET|PASS|CRED", Pattern.CASE_INSENSITIVE);
     public static final Gson GSON = new GsonBuilder().excludeFieldsWithoutExposeAnnotation().create();
 
     public static void checkArgument(boolean expression, Object errorMessage) {
@@ -93,5 +95,12 @@ public class Util {
 
     public static String formatDurationWords(long millis) {
         return DurationFormatUtils.formatDurationWords(Math.max(millis, 0), true, true);
+    }
+
+    public static String maskIfSensitive(String name, String value) {
+        if (value == null) {
+            return null;
+        }
+        return SENSITIVE_NAME.matcher(name).find() ? "****" : value.replaceAll("://[^/\\s]+@", "://****@");
     }
 }

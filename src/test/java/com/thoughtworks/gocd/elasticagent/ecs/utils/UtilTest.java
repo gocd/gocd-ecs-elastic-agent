@@ -124,4 +124,14 @@ class UtilTest {
     void formatDurationWordsFromNow_shouldFormatDatesInThePast() {
         assertThat(Util.formatDurationWordsFromNow(Instant.now().minusSeconds(3_600))).startsWith("1 hour");
     }
+
+    @Test
+    public void shouldMaskSensitiveValues() {
+        for (String name : List.of("GO_EA_AUTO_REGISTER_KEY", "api_token", "CLIENT_SECRET", "DB_PASSWORD", "AWS_CREDENTIALS")) {
+            assertThat(Util.maskIfSensitive(name, "value")).isEqualTo("****");
+        }
+        assertThat(Util.maskIfSensitive("PATH", "/bin")).isEqualTo("/bin");
+        assertThat(Util.maskIfSensitive("GO_EA_SERVER_URL", "https://host:8154/go")).isEqualTo("https://host:8154/go");
+        assertThat(Util.maskIfSensitive("HTTP_PROXY", "http://user:pw@host:3128")).isEqualTo("http://****@host:3128");
+    }
 }
