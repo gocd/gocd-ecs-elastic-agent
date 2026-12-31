@@ -26,7 +26,7 @@ log "Starting to execute user data script."
 echo 'Creating the /etc/ecs/ecs.config files.'
 cat <<EOT >> /etc/ecs/ecs.config
 ECS_CLUSTER=ECS
-ECS_ENGINE_TASK_CLEANUP_WAIT_DURATION=1m
+ECS_ENGINE_TASK_CLEANUP_WAIT_DURATION=5s
 ECS_IMAGE_MINIMUM_CLEANUP_AGE=24h
 ECS_INSTANCE_ATTRIBUTES={"server-id":""}
 EOT
