@@ -635,7 +635,7 @@ class EC2ConfigTest {
             final String expectedUserdataScript = """
                     <powershell>
                     [Environment]::SetEnvironmentVariable("ECS_CLUSTER", "ECS", "Machine")
-                    [Environment]::SetEnvironmentVariable("ECS_ENGINE_TASK_CLEANUP_WAIT_DURATION", "1m", "Machine")
+                    [Environment]::SetEnvironmentVariable("ECS_ENGINE_TASK_CLEANUP_WAIT_DURATION", "5s", "Machine")
                     [Environment]::SetEnvironmentVariable("ECS_IMAGE_MINIMUM_CLEANUP_AGE", "24h", "Machine")
                     [Environment]::SetEnvironmentVariable("ECS_INSTANCE_ATTRIBUTES", "{`"server-id`":`"`"}", "Machine")
                     Import-Module ECSTools

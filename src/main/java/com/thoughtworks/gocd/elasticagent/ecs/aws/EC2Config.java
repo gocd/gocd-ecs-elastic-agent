@@ -235,7 +235,7 @@ public class EC2Config {
             return new Userdata()
                     .platform(elasticAgentProfileProperties.platform())
                     .clusterName(pluginSettings.getClusterName())
-                    .cleanupTaskAfter(1, TimeUnit.MINUTES)
+                    .cleanupTaskAfter(5, TimeUnit.SECONDS)
                     .imageCleanupAge(24, TimeUnit.HOURS)
                     .dockerRegistry(pluginSettings.getPrivateDockerRegistryAuthType(), pluginSettings.getPrivateDockerRegistryAuthData())
                     .attribute(Constants.LABEL_SERVER_ID, getServerId())
